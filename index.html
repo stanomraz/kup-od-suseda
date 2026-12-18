@@ -34,10 +34,17 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-w
 @media(min-width:720px){.search{flex:1 1 auto;order:0;max-width:560px}.hbtn{margin-left:0}.logo{margin-right:12px}header.top .wrap{flex-wrap:nowrap;justify-content:space-between}}
 
 /* intro */
-.intro{background:#f1ebe1;border-bottom:1px solid var(--line)}
-.intro .wrap{padding-top:20px;padding-bottom:20px}
-.intro h1{font-size:clamp(22px,3vw,30px);line-height:1.25;font-weight:700}
-.intro p{color:var(--text2);margin-top:4px;max-width:60ch}
+.hero{background:#f1ebe1;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;gap:24px;padding-top:24px;padding-bottom:24px;align-items:center}
+@media(min-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:40px;padding-bottom:40px}}
+.hero h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.hero p{color:var(--text2);margin-top:12px;max-width:46ch;font-size:18px}
+.hero .cta{margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hero a.btn{text-decoration:none}
+.hero ul{list-style:none;padding:0;margin-top:24px;display:flex;gap:8px 24px;flex-wrap:wrap;color:var(--text2);font-size:14px}
+.hero .ph{border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:#d9cdb8}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1.35);transform-origin:50% 100%}
+@media(max-width:799px){.hero .ph{aspect-ratio:16/9}}
 
 /* layout */
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-top:20px;padding-bottom:40px}
@@ -128,10 +135,15 @@ form.f input,form.f select{height:44px;border:1px solid #bdb6aa;border-radius:va
   <button class="hbtn" id="open-resv">Rezervácie <span id="resv-n"></span></button>
 </div></header>
 
-<div class="intro"><div class="wrap">
-  <h1>Darčeky od výrobcov z Kysúc</h1>
-  <p>Vyberte, rezervujte online a vyzdvihnite osobne. Platíte priamo výrobcovi.</p>
-</div></div>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Darčeky od výrobcov z Kysúc</h1>
+    <p>Med, medovníky, drevorezby a keramika od ľudí z vášho okolia. Vyberte, rezervujte online a vyzdvihnite osobne.</p>
+    <div class="cta"><a class="btn" href="#katalog">Pozrieť produkty</a><a class="link" href="#vyrobcovia">Zoznam výrobcov</a></div>
+    <ul><li>4 výrobcovia z Kysúc</li><li>Platba pri vyzdvihnutí</li><li>Rezervácia bez registrácie</li></ul>
+  </div>
+  <div class="ph"><img id="hero-img" alt="Polica s medom v pohároch na trhu" width="900" height="600"></div>
+</div></section>
 
 <main class="wrap layout" id="katalog">
   <div class="fbar"><button class="fbtn" id="fbtn" aria-expanded="false" aria-controls="filters">Filtre</button></div>
@@ -202,6 +214,7 @@ const PH={
  10:["Honey jars.jpg","Deerpeter, CC BY-SA 4.0"]
 };
 const WC="https://commons.wikimedia.org/wiki/";
+PH.hero=["Variety of products are produced at Springboro Tree Farms in Brookston, Indiana including maple syrup, honey and beeswax candles (20230213-NRCS-BJOC-038).jpg","USDA, public domain"];
 const photo=(id,w)=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(PH[id][0])+"?width="+w;
 
 const $=s=>document.querySelector(s);
@@ -308,7 +321,8 @@ $("#f-obec").addEventListener("change",e=>{e.target.checked?state.obce.add(e.tar
 document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"){i.style.display="none";i.parentNode.classList.add("nopic");i.parentNode.dataset.t=i.parentNode.dataset.t||"Fotka sa nenačítala"}},true);
 
 $("#mgrid").innerHTML=Object.entries(MAKERS).map(([id,m])=>{const n=PRODUCTS.filter(p=>p.m===id).length;return `<button data-maker="${id}"><b>${esc(m.name)}</b><span>${esc(m.obec)} · ${n} ${n<5?"produkty":"produktov"}</span></button>`}).join("");
-$("#credits").innerHTML="Fotografie: Wikimedia Commons. "+PRODUCTS.map(p=>{const[f,l]=PH[p.id];return `<a href="${WC}File:${encodeURIComponent(f.replace(/ /g,"_"))}" target="_blank" rel="noopener">${esc(p.n)}</a> (${esc(l)})`}).join(", ")+".";
+$("#credits").innerHTML="Fotografie: Wikimedia Commons. "+PRODUCTS.map(p=>[p.n,PH[p.id]]).concat([["Úvodný obrázok",PH.hero]]).map(([n,[f,l]])=>`<a href="${WC}File:${encodeURIComponent(f.replace(/ /g,"_"))}" target="_blank" rel="noopener">${esc(n)}</a> (${esc(l)})`).join(", ")+".";
+$("#hero-img").src=photo("hero",1000);
 render();
 </script>
 </body>
