@@ -3,31 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Názov nášho riešenia</title>
-<link rel="stylesheet" href="style.css">
+<title>Kúp od suseda – darčeky od kysuckých výrobcov</title>
+<meta name="description" content="Katalóg lokálnych výrobcov z Kysúc. Vyberte darček, rezervujte ho a vyzdvihnite osobne.">
+<style>
+:root{
+  --bg:#f6f1e8; --surface:#fffdf8; --line:rgba(44,32,22,.12);
+  --text:#2c2016; --text2:#5e5044; --muted:#7d6f62;
+  --accent:#8f2a2e; --accent-ink:#fff; --honey:#e3a935;
+  --r:12px; --ease:cubic-bezier(.2,.7,.2,1);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a,button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.logo{font:500 20px var(--serif)}
+.link{background:none;border:0;cursor:pointer;color:var(--text2);padding:8px 0;transition:color .15s}
+.link:hover{color:var(--accent)}
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+h1{font:500 clamp(36px,5vw,56px)/1.08 var(--serif);letter-spacing:-.02em;max-width:14ch}
+.hero p{margin-top:16px;color:var(--text2);max-width:44ch;font-size:18px}
+.hero .cta{margin-top:24px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;font-weight:500;text-decoration:none;transition:background-color .15s,transform .1s}
+.btn:hover{background:#772024}.btn:active{transform:scale(.98)}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{background:rgba(44,32,22,.05)}
+.shelf{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-end;justify-content:center;height:240px}
+.shelf svg{width:25%;height:auto}
+.filters{display:flex;flex-wrap:wrap;gap:12px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);align-items:end}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.filters select,.filters input[type=range]{min-width:180px}
+select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+input[type=range]{accent-color:var(--accent)}
+.count{margin-left:auto;font:13px var(--mono);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:24px 0 48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
+.card:hover{border-color:rgba(44,32,22,.3)}
+.card .pic{height:140px;display:grid;place-items:center}
+.card .pic svg{height:96px;width:auto}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font:500 18px var(--serif)}
+.meta{font-size:14px;color:var(--text2)}
+.meta button{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.meta button:hover{color:var(--accent)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px}
+.price{font:500 18px var(--mono);font-variant-numeric:tabular-nums}
+.small{padding:8px 16px}
+dialog{margin:auto;border:0;border-radius:16px;padding:24px;width:min(480px,calc(100% - 32px));background:var(--surface);color:var(--text);box-shadow:0 12px 40px rgba(44,32,22,.25)}
+dialog::backdrop{background:rgba(44,32,22,.45)}
+dialog h2{font:500 26px var(--serif);margin-bottom:4px}
+dialog p{color:var(--text2);margin-top:8px}
+dialog .meta{margin-bottom:8px}
+form{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+form input,form select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--text)}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.resv{list-style:none;padding:0;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.resv li{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.resv small{display:block;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}.shelf{height:180px}.count{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-<header>
-  <h1>Názov nášho riešenia</h1>
-  <p>Pomáhame <b>___</b>, ktorí <b>___</b>, tým, že <b>___</b>.</p>
-</header>
+<header class="top"><div class="wrap">
+  <span class="logo">Kúp od suseda</span>
+  <button class="link" id="open-resv">Moje rezervácie <span id="resv-n" class="count" style="margin:0"></span></button>
+</div></header>
 
-<main>
-  <!-- MVP: tri veci, ktoré musia fungovať. Každú si dajte do vlastnej sekcie. -->
-  <section id="funkcia-1">
-    <h2>1. funkcia</h2>
-    <form id="formular">
-      <label for="vstup">Vstup</label>
-      <input id="vstup" placeholder="napíšte niečo">
-      <button>Pridať</button>
-    </form>
-    <ul id="zoznam"></ul>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Darček od suseda, nie od obra</h1>
+      <p>Medovníky, drevorezby, med a sviečky od výrobcov z Kysúc. Vyberte, rezervujte a vyzdvihnite osobne, platíte na mieste.</p>
+      <div class="cta"><a class="btn" href="#katalog">Pozrieť katalóg</a></div>
+    </div>
+    <div class="shelf" aria-hidden="true" id="shelf"></div>
+  </section>
+
+  <section id="katalog">
+    <div class="filters">
+      <label>Obec<select id="f-obec"></select></label>
+      <label>Druh<select id="f-druh"></select></label>
+      <label>Cena do <span id="f-cena-v" style="font-family:var(--mono)"></span><input type="range" id="f-cena" min="5" max="60" step="5" value="60"></label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
   </section>
 </main>
 
-<footer>
-  <p>Tím ___ · Vianočný hackathon SPŠIT 2026</p>
-</footer>
-<script src="app.js"></script>
+<footer><div class="wrap">Ukážkové dáta: výrobcovia sú vymyslení, skutočné mená sa použijú len so súhlasom. Rezervácie sa ukladajú iba v tomto prehliadači.</div></footer>
+
+<dialog id="d-maker"></dialog>
+<dialog id="d-book"></dialog>
+<dialog id="d-resv"></dialog>
+
+<script>
+// Dáta ako JSON v kóde: na jeden deň stačí, neskôr sa dajú presunúť do data.json.
+const MAKERS = {
+  anna:{name:"Medovníkáreň u Anny",obec:"Kysucké Nové Mesto",story:"Medovníky pečie podľa receptu po babke, cesto nechá odpočívať tri dni. Zdobí ich ručne, každý je trochu iný.",tel:"+421 900 000 001"},
+  jan:{name:"Rezbárstvo Jána",obec:"Krásno nad Kysucou",story:"Rezbár z dielne v Krásne. Betlehemy a lyžice vyrába z lipy a javora, ktoré si sám suší dva roky.",tel:"+421 900 000 002"},
+  dolinka:{name:"Včelárstvo Dolinka",obec:"Oščadnica",story:"Dvadsať úľov na lúke nad dedinou. Med stáča po každej paši zvlášť, sviečky odlieva zo svojho vosku.",tel:"+421 900 000 003"},
+  hlina:{name:"Hrnčiarka Eva",obec:"Čadca",story:"Keramiku točí a vypaľuje v dielni za domom. Hrnčeky sú vhodné do umývačky aj do rúry.",tel:"+421 900 000 004"}
+};
+const PRODUCTS = [
+  {id:1,n:"Medovníky ručne zdobené, 12 ks",m:"anna",k:"Pečivo",p:14,t:"gingerbread"},
+  {id:2,n:"Medovníkový domček",m:"anna",k:"Pečivo",p:22,t:"gingerbread"},
+  {id:3,n:"Betlehem z lipového dreva",m:"jan",k:"Drevo",p:45,t:"carving"},
+  {id:4,n:"Varecha z javora",m:"jan",k:"Drevo",p:9,t:"carving"},
+  {id:5,n:"Lipový med, 500 g",m:"dolinka",k:"Med a vosk",p:8,t:"honey"},
+  {id:6,n:"Lesný med, 500 g",m:"dolinka",k:"Med a vosk",p:10,t:"honey"},
+  {id:7,n:"Sviečka z včelieho vosku",m:"dolinka",k:"Med a vosk",p:6,t:"candle"},
+  {id:8,n:"Hrnček s vianočným vzorom",m:"hlina",k:"Keramika",p:16,t:"mug"},
+  {id:9,n:"Sada troch misiek",m:"hlina",k:"Keramika",p:35,t:"mug"},
+  {id:10,n:"Darčekový balík: med a sviečka",m:"dolinka",k:"Med a vosk",p:15,t:"honey"}
+];
+const BG = {gingerbread:"#ecd4b0",carving:"#e6dcc8",honey:"#f2dc9b",candle:"#f0e3c6",mug:"#d9e1da"};
+const ART = {
+  honey:'<svg viewBox="0 0 80 96"><rect x="14" y="8" width="52" height="14" rx="4" fill="#8f2a2e"/><rect x="10" y="22" width="60" height="68" rx="12" fill="#e3a935"/><rect x="22" y="44" width="36" height="28" rx="4" fill="#fffdf8"/><path d="M30 58h20M34 52h12" stroke="#8f2a2e" stroke-width="3" stroke-linecap="round"/></svg>',
+  gingerbread:'<svg viewBox="0 0 80 96"><circle cx="40" cy="20" r="14" fill="#a8622b"/><rect x="14" y="36" width="52" height="14" rx="7" fill="#a8622b"/><rect x="24" y="46" width="14" height="40" rx="7" fill="#a8622b"/><rect x="42" y="46" width="14" height="40" rx="7" fill="#a8622b"/><circle cx="35" cy="18" r="2" fill="#fffdf8"/><circle cx="45" cy="18" r="2" fill="#fffdf8"/><path d="M40 44v20" stroke="#fffdf8" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/></svg>',
+  carving:'<svg viewBox="0 0 80 96"><path d="M6 88 40 12l34 76z" fill="#9a6b3c"/><path d="M26 88 40 46l14 42z" fill="#e6dcc8"/><circle cx="40" cy="30" r="4" fill="#e3a935"/></svg>',
+  candle:'<svg viewBox="0 0 80 96"><path d="M40 6c8 10 8 16 0 22-8-6-8-12 0-22z" fill="#e3a935"/><rect x="26" y="30" width="28" height="60" rx="6" fill="#d9a441"/><path d="M40 28v6" stroke="#2c2016" stroke-width="2"/></svg>',
+  mug:'<svg viewBox="0 0 80 96"><rect x="12" y="24" width="46" height="60" rx="10" fill="#8f2a2e"/><path d="M58 38h6a10 10 0 0 1 0 28h-6" fill="none" stroke="#8f2a2e" stroke-width="7"/><path d="M20 52l8-8 8 8 8-8" fill="none" stroke="#fffdf8" stroke-width="3"/></svg>'
+};
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString("sk-SK")+" €";
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Bez localStorage (súkromný režim) rezervácie fungujú, len sa neuložia.
+const store={get(){try{return JSON.parse(localStorage.getItem("kos-resv")||"[]")}catch{return[]}},set(v){try{localStorage.setItem("kos-resv",JSON.stringify(v))}catch{}}};
+let resv=store.get();
+
+const obce=[...new Set(Object.values(MAKERS).map(m=>m.obec))].sort();
+const druhy=[...new Set(PRODUCTS.map(p=>p.k))];
+$("#f-obec").innerHTML='<option value="">Všetky obce</option>'+obce.map(o=>`<option>${o}</option>`).join("");
+$("#f-druh").innerHTML='<option value="">Všetky druhy</option>'+druhy.map(o=>`<option>${o}</option>`).join("");
+$("#shelf").innerHTML=["honey","gingerbread","carving","candle"].map(t=>ART[t]).join("");
+
+function render(){
+  const o=$("#f-obec").value,k=$("#f-druh").value,c=+$("#f-cena").value;
+  $("#f-cena-v").textContent=fmt(c);
+  const list=PRODUCTS.filter(p=>(!o||MAKERS[p.m].obec===o)&&(!k||p.k===k)&&p.p<=c);
+  $("#count").textContent=list.length+" produktov";
+  $("#grid").innerHTML=list.length?list.map(p=>`
+    <article class="card">
+      <div class="pic" style="background:${BG[p.t]}">${ART[p.t]}</div>
+      <div class="body">
+        <h3>${esc(p.n)}</h3>
+        <div class="meta"><button data-maker="${p.m}">${esc(MAKERS[p.m].name)}</button>, ${esc(MAKERS[p.m].obec)}</div>
+        <div class="row"><span class="price">${fmt(p.p)}</span><button class="btn small" data-book="${p.id}">Rezervovať</button></div>
+      </div>
+    </article>`).join(""):'<p class="meta">Pre tento filter nič nemáme. Skúste vyššiu cenu alebo inú obec.</p>';
+  $("#resv-n").textContent=resv.length?"("+resv.length+")":"";
+}
+
+function showMaker(id){
+  const m=MAKERS[id],items=PRODUCTS.filter(p=>p.m===id);
+  $("#d-maker").innerHTML=`<h2>${esc(m.name)}</h2><div class="meta">${esc(m.obec)}</div><p>${esc(m.story)}</p>
+    <p class="meta">Kontakt: <a href="tel:${m.tel.replace(/\s/g,"")}">${m.tel}</a></p>
+    <p class="meta">V ponuke: ${items.map(p=>esc(p.n)).join(", ")}</p>
+    <div class="actions"><button class="btn ghost" data-close>Zavrieť</button></div>`;
+  $("#d-maker").showModal();
+}
+function showBook(id){
+  const p=PRODUCTS.find(x=>x.id===id),m=MAKERS[p.m];
+  $("#d-book").innerHTML=`<h2>${esc(p.n)}</h2><div class="meta">${esc(m.name)}, ${esc(m.obec)} · ${fmt(p.p)}</div>
+    <p>Rezervujete na osobné vyzdvihnutie, platíte výrobcovi na mieste. Výrobca vás kontaktuje.</p>
+    <form id="bf"><label>Meno<input name="meno" required autocomplete="name"></label>
+    <label>Telefón<input name="tel" required type="tel" autocomplete="tel" pattern="[0-9+ ]{9,16}" title="Napríklad +421 900 000 000"></label>
+    <label>Kedy vám vyhovuje<select name="kedy"><option>Pred Vianocami, 21.–23. 12.</option><option>Na trhoch</option><option>Dohodneme telefonicky</option></select></label>
+    <div class="actions"><button type="button" class="btn ghost" data-close>Zrušiť</button><button class="btn">Rezervovať</button></div></form>`;
+  $("#d-book").showModal();
+  $("#bf").onsubmit=e=>{
+    e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+    resv.push({pid:id,...f,at:new Date().toISOString()});
+    store.set(resv);
+    $("#d-book").innerHTML=`<h2>Rezervované</h2><p>${esc(p.n)} je pre vás odložený. ${esc(m.name)} vám zavolá na ${esc(f.tel)}.</p><div class="actions"><button class="btn" data-close>Hotovo</button></div>`;
+    render();
+  };
+}
+function showResv(){
+  $("#d-resv").innerHTML=`<h2>Moje rezervácie</h2>`+(resv.length?`<ul class="resv">${resv.map((r,i)=>{const p=PRODUCTS.find(x=>x.id===r.pid);return `<li><div>${esc(p.n)}<small>${esc(MAKERS[p.m].name)} · ${esc(r.kedy)}</small></div><button class="link" data-cancel="${i}">Zrušiť</button></li>`}).join("")}</ul>`:'<p>Zatiaľ nič nemáte rezervované.</p>')+'<div class="actions"><button class="btn ghost" data-close>Zavrieť</button></div>';
+  $("#d-resv").showModal();
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.maker)showMaker(t.dataset.maker);
+  else if(t.dataset.book)showBook(+t.dataset.book);
+  else if(t.dataset.close!==undefined)t.closest("dialog").close();
+  else if(t.dataset.cancel){resv.splice(+t.dataset.cancel,1);store.set(resv);render();showResv()}
+  else if(t.id==="open-resv"||t.closest("#open-resv"))showResv();
+  else if(t.tagName==="DIALOG")t.close();
+});
+["#f-obec","#f-druh","#f-cena"].forEach(s=>$(s).addEventListener("input",render));
+render();
+</script>
 </body>
 </html>
