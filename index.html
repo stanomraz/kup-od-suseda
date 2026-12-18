@@ -3,205 +3,312 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kúp od suseda – darčeky od kysuckých výrobcov</title>
-<meta name="description" content="Katalóg lokálnych výrobcov z Kysúc. Vyberte darček, rezervujte ho a vyzdvihnite osobne.">
+<title>Kúp od suseda – darčeky od výrobcov z Kysúc</title>
+<meta name="description" content="Med, medovníky, drevorezby a keramika od výrobcov z Kysúc. Rezervujte online, vyzdvihnite osobne.">
 <style>
 :root{
-  --bg:#f6f1e8; --surface:#fffdf8; --line:rgba(44,32,22,.12);
-  --text:#2c2016; --text2:#5e5044; --muted:#7d6f62;
-  --accent:#8f2a2e; --accent-ink:#fff; --honey:#e3a935;
-  --r:12px; --ease:cubic-bezier(.2,.7,.2,1);
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --bg:#faf8f5; --card:#fff; --line:#e4dfd7; --text:#222; --text2:#5c574f; --muted:#807a70;
+  --accent:#a33a2c; --accent-dark:#872e22; --r:8px;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--sans)}
+img{max-width:100%;display:block}
 a,button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header.top{border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
-.logo{font:500 20px var(--serif)}
-.link{background:none;border:0;cursor:pointer;color:var(--text2);padding:8px 0;transition:color .15s}
-.link:hover{color:var(--accent)}
-.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-h1{font:500 clamp(36px,5vw,56px)/1.08 var(--serif);letter-spacing:-.02em;max-width:14ch}
-.hero p{margin-top:16px;color:var(--text2);max-width:44ch;font-size:18px}
-.hero .cta{margin-top:24px}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;font-weight:500;text-decoration:none;transition:background-color .15s,transform .1s}
-.btn:hover{background:#772024}.btn:active{transform:scale(.98)}
-.btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}
-.btn.ghost:hover{background:rgba(44,32,22,.05)}
-.shelf{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-end;justify-content:center;height:240px}
-.shelf svg{width:25%;height:auto}
-.filters{display:flex;flex-wrap:wrap;gap:12px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);align-items:end}
-.filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-.filters select,.filters input[type=range]{min-width:180px}
-select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
-input[type=range]{accent-color:var(--accent)}
-.count{margin-left:auto;font:13px var(--mono);color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:24px 0 48px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
-.card:hover{border-color:rgba(44,32,22,.3)}
-.card .pic{height:140px;display:grid;place-items:center}
-.card .pic svg{height:96px;width:auto}
-.card .body{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font:500 18px var(--serif)}
-.meta{font-size:14px;color:var(--text2)}
-.meta button{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.meta button:hover{color:var(--accent)}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px}
-.price{font:500 18px var(--mono);font-variant-numeric:tabular-nums}
-.small{padding:8px 16px}
-dialog{margin:auto;border:0;border-radius:16px;padding:24px;width:min(480px,calc(100% - 32px));background:var(--surface);color:var(--text);box-shadow:0 12px 40px rgba(44,32,22,.25)}
-dialog::backdrop{background:rgba(44,32,22,.45)}
-dialog h2{font:500 26px var(--serif);margin-bottom:4px}
-dialog p{color:var(--text2);margin-top:8px}
-dialog .meta{margin-bottom:8px}
-form{display:flex;flex-direction:column;gap:12px;margin-top:16px}
-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-form input,form select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--text)}
-.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 24px}}
+@media(min-width:1600px){.wrap{max-width:1440px}}
+
+/* header */
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-weight:700;font-size:20px;color:var(--accent);text-decoration:none;white-space:nowrap}
+.search{flex:1 1 100%;order:3;margin:0}
+.search input{width:100%;height:44px;border:1px solid #bdb6aa;border-radius:var(--r);padding:0 12px;background:#fff}
+.search input::placeholder{color:var(--muted)}
+.hbtn{margin-left:auto;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff;white-space:nowrap}
+.hbtn:hover{background:#f3efe9}
+@media(min-width:720px){.search{flex:1 1 auto;order:0;max-width:560px}.hbtn{margin-left:0}.logo{margin-right:12px}header.top .wrap{flex-wrap:nowrap;justify-content:space-between}}
+
+/* intro */
+.intro{background:#f1ebe1;border-bottom:1px solid var(--line)}
+.intro .wrap{padding-top:20px;padding-bottom:20px}
+.intro h1{font-size:clamp(22px,3vw,30px);line-height:1.25;font-weight:700}
+.intro p{color:var(--text2);margin-top:4px;max-width:60ch}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-top:20px;padding-bottom:40px}
+@media(min-width:900px){.layout{grid-template-columns:240px minmax(0,1fr);gap:32px}.fbar{display:none}}
+.fbtn{height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.filters{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.filters.open{display:block}
+@media(min-width:900px){.filters{display:block;background:none;border:0;padding:0;position:sticky;top:88px;align-self:start}}
+.filters fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+.filters legend{font-weight:600;margin-bottom:8px;padding:0}
+.filters label.opt{display:flex;align-items:center;gap:8px;min-height:32px;color:var(--text2);cursor:pointer}
+.filters label.opt input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.filters .n{margin-left:auto;color:var(--muted);font-size:14px}
+.filters input[type=range]{width:100%;accent-color:var(--accent)}
+.link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.link:hover{color:var(--accent-dark)}
+
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.head .count{color:var(--text2)}
+.head select{height:40px;border:1px solid var(--line);border-radius:var(--r);padding:0 8px;background:#fff;max-width:100%}
+.tools{display:flex;align-items:center;gap:8px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{display:block;width:100%;text-align:left;background:none;border:0;padding:0}
+.card .pic{aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#e9e3d8}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .2s}
+.card:hover img{transform:scale(1.03)}
+.card h3{font-size:15px;font-weight:500;line-height:1.35;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card:hover h3{text-decoration:underline}
+.card .by{font-size:13px;color:var(--muted);margin-top:2px}
+.card .price{font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.nopic{display:grid;place-items:center;text-align:center;padding:8px;color:var(--muted);font-size:13px}.nopic::after{content:attr(data-t)}
+.empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--text2)}
+
+.makers{border-top:1px solid var(--line);background:#fff}
+.makers .wrap{padding-top:32px;padding-bottom:40px}
+.makers h2{font-size:22px;margin-bottom:16px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mgrid button{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.mgrid button:hover{border-color:#bdb6aa}
+.mgrid b{display:block}
+.mgrid span{display:block;color:var(--text2);font-size:14px}
+
+footer{padding:24px 0 32px;color:var(--muted);font-size:13px}
+footer a{color:inherit}
+.credits{margin-top:8px;line-height:1.6}
+
+/* buttons, dialogs */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border:0;border-radius:var(--r);background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{background:var(--accent-dark)}
+dialog{margin:auto;border:0;border-radius:12px;padding:0;width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);background:#fff;color:var(--text);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg{padding:20px;position:relative}
+@media(min-width:640px){.dlg{padding:24px}}
+.close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:#fff;border-radius:50%;font-size:24px;line-height:1;z-index:1}
+.close:hover{background:#f3efe9}
+.detail{display:grid;gap:16px}
+@media(min-width:640px){.detail{grid-template-columns:1fr 1fr;gap:24px}}
+.detail .pic{aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#e9e3d8}
+.detail .pic img{width:100%;height:100%;object-fit:cover}
+.detail h2{font-size:22px;line-height:1.25;padding-right:40px}
+.detail .p{font-size:24px;font-weight:700;margin:8px 0}
+.detail p{color:var(--text2)}
+.detail .meta{margin:8px 0;color:var(--text2);font-size:14px}
+@media(max-width:639px){.detail h2{padding-right:0;margin-top:-4px}.detail .pic{margin-top:32px}}
+form.f{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+form.f label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--text2)}
+form.f input,form.f select{height:44px;border:1px solid #bdb6aa;border-radius:var(--r);padding:0 12px;background:#fff;color:var(--text);width:100%}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
 .resv{list-style:none;padding:0;margin-top:16px;display:flex;flex-direction:column;gap:8px}
-.resv li{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.resv li{border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
 .resv small{display:block;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}.shelf{height:180px}.count{margin-left:0;width:100%}}
+.ok{background:#eef6ee;border:1px solid #b9d8b9;border-radius:var(--r);padding:12px;margin-top:12px}
+.dlg h2.t{font-size:22px;padding-right:40px}
+.plist{margin-top:12px;padding-left:20px;color:var(--text2)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+
 <header class="top"><div class="wrap">
-  <span class="logo">Kúp od suseda</span>
-  <button class="link" id="open-resv">Moje rezervácie <span id="resv-n" class="count" style="margin:0"></span></button>
+  <a class="logo" href="./">Kúp od suseda</a>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="q" type="search" placeholder="Hľadať med, medovníky, drevo…" aria-label="Hľadať produkty" autocomplete="off">
+  </form>
+  <button class="hbtn" id="open-resv">Rezervácie <span id="resv-n"></span></button>
 </div></header>
 
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <h1>Darček od suseda, nie od obra</h1>
-      <p>Medovníky, drevorezby, med a sviečky od výrobcov z Kysúc. Vyberte, rezervujte a vyzdvihnite osobne, platíte na mieste.</p>
-      <div class="cta"><a class="btn" href="#katalog">Pozrieť katalóg</a></div>
-    </div>
-    <div class="shelf" aria-hidden="true" id="shelf"></div>
-  </section>
+<div class="intro"><div class="wrap">
+  <h1>Darčeky od výrobcov z Kysúc</h1>
+  <p>Vyberte, rezervujte online a vyzdvihnite osobne. Platíte priamo výrobcovi.</p>
+</div></div>
 
-  <section id="katalog">
-    <div class="filters">
-      <label>Obec<select id="f-obec"></select></label>
-      <label>Druh<select id="f-druh"></select></label>
-      <label>Cena do <span id="f-cena-v" style="font-family:var(--mono)"></span><input type="range" id="f-cena" min="5" max="60" step="5" value="60"></label>
-      <span class="count" id="count"></span>
+<main class="wrap layout" id="katalog">
+  <div class="fbar"><button class="fbtn" id="fbtn" aria-expanded="false" aria-controls="filters">Filtre</button></div>
+  <aside class="filters" id="filters" aria-label="Filtre">
+    <fieldset><legend>Druh</legend><div id="f-druh"></div></fieldset>
+    <fieldset><legend>Obec</legend><div id="f-obec"></div></fieldset>
+    <fieldset><legend>Cena do <span id="f-cena-v"></span></legend>
+      <input type="range" id="f-cena" min="5" max="50" step="5" value="50" aria-label="Maximálna cena">
+    </fieldset>
+    <button class="link" id="reset">Zrušiť filtre</button>
+  </aside>
+  <section class="results">
+    <div class="head">
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="tools"><label for="sort" class="count">Zoradiť</label>
+        <select id="sort"><option value="">Odporúčané</option><option value="asc">Cena od najnižšej</option><option value="desc">Cena od najvyššej</option><option value="az">Názov A–Z</option></select>
+      </div>
     </div>
     <div class="grid" id="grid"></div>
   </section>
 </main>
 
-<footer><div class="wrap">Ukážkové dáta: výrobcovia sú vymyslení, skutočné mená sa použijú len so súhlasom. Rezervácie sa ukladajú iba v tomto prehliadači.</div></footer>
+<section class="makers" id="vyrobcovia"><div class="wrap">
+  <h2>Výrobcovia</h2>
+  <div class="mgrid" id="mgrid"></div>
+</div></section>
 
-<dialog id="d-maker"></dialog>
-<dialog id="d-book"></dialog>
-<dialog id="d-resv"></dialog>
+<footer><div class="wrap">
+  Ukážkové dáta: výrobcovia a ich kontakty sú vymyslení. Rezervácie sa ukladajú iba v tomto prehliadači.
+  <div class="credits" id="credits"></div>
+</div></footer>
+
+<dialog id="d-prod" aria-label="Produkt"></dialog>
+<dialog id="d-maker" aria-label="Výrobca"></dialog>
+<dialog id="d-resv" aria-label="Moje rezervácie"></dialog>
 
 <script>
-// Dáta ako JSON v kóde: na jeden deň stačí, neskôr sa dajú presunúť do data.json.
+// Dáta priamo v kóde: na jeden deň stačí, neskôr sa dajú presunúť do data.json.
 const MAKERS = {
   anna:{name:"Medovníkáreň u Anny",obec:"Kysucké Nové Mesto",story:"Medovníky pečie podľa receptu po babke, cesto nechá odpočívať tri dni. Zdobí ich ručne, každý je trochu iný.",tel:"+421 900 000 001"},
-  jan:{name:"Rezbárstvo Jána",obec:"Krásno nad Kysucou",story:"Rezbár z dielne v Krásne. Betlehemy a lyžice vyrába z lipy a javora, ktoré si sám suší dva roky.",tel:"+421 900 000 002"},
+  jan:{name:"Rezbárstvo Jána",obec:"Krásno nad Kysucou",story:"Rezbár z dielne v Krásne. Betlehemy a varechy vyrába z lipy a javora, ktoré si sám suší dva roky.",tel:"+421 900 000 002"},
   dolinka:{name:"Včelárstvo Dolinka",obec:"Oščadnica",story:"Dvadsať úľov na lúke nad dedinou. Med stáča po každej paši zvlášť, sviečky odlieva zo svojho vosku.",tel:"+421 900 000 003"},
   hlina:{name:"Hrnčiarka Eva",obec:"Čadca",story:"Keramiku točí a vypaľuje v dielni za domom. Hrnčeky sú vhodné do umývačky aj do rúry.",tel:"+421 900 000 004"}
 };
 const PRODUCTS = [
-  {id:1,n:"Medovníky ručne zdobené, 12 ks",m:"anna",k:"Pečivo",p:14,t:"gingerbread"},
-  {id:2,n:"Medovníkový domček",m:"anna",k:"Pečivo",p:22,t:"gingerbread"},
-  {id:3,n:"Betlehem z lipového dreva",m:"jan",k:"Drevo",p:45,t:"carving"},
-  {id:4,n:"Varecha z javora",m:"jan",k:"Drevo",p:9,t:"carving"},
-  {id:5,n:"Lipový med, 500 g",m:"dolinka",k:"Med a vosk",p:8,t:"honey"},
-  {id:6,n:"Lesný med, 500 g",m:"dolinka",k:"Med a vosk",p:10,t:"honey"},
-  {id:7,n:"Sviečka z včelieho vosku",m:"dolinka",k:"Med a vosk",p:6,t:"candle"},
-  {id:8,n:"Hrnček s vianočným vzorom",m:"hlina",k:"Keramika",p:16,t:"mug"},
-  {id:9,n:"Sada troch misiek",m:"hlina",k:"Keramika",p:35,t:"mug"},
-  {id:10,n:"Darčekový balík: med a sviečka",m:"dolinka",k:"Med a vosk",p:15,t:"honey"}
+  {id:1,n:"Medovníky ručne zdobené, 12 ks",m:"anna",k:"Pečivo",p:14,d:"Dvanásť medovníkov v darčekovej krabičke. Zdobené cukrovou polevou, vydržia v suchu aj tri týždne."},
+  {id:2,n:"Medovníkový domček",m:"anna",k:"Pečivo",p:22,d:"Hotový domček na vianočný stôl, približne 20 cm vysoký. Objednávky na 23. 12. prijímame do 20. 12."},
+  {id:3,n:"Betlehem z lipového dreva",m:"jan",k:"Drevo",p:45,d:"Ručne vyrezávaný betlehem so šiestimi figúrkami. Drevo je ošetrené včelím voskom."},
+  {id:4,n:"Varecha z javora",m:"jan",k:"Drevo",p:9,d:"Kuchynská varecha z javorového dreva, ošetrená olejom. Nesmie sa umývať v umývačke."},
+  {id:5,n:"Lipový med, 500 g",m:"dolinka",k:"Med a vosk",p:8,d:"Med z lipovej pasce, stočený minulé leto. Jemne cukrovatie, chuť je výrazná a sladká."},
+  {id:6,n:"Lesný med, 500 g",m:"dolinka",k:"Med a vosk",p:10,d:"Tmavý lesný med z medovice. Je kvapalnejší a má výraznejšiu chuť."},
+  {id:7,n:"Sviečka z včelieho vosku",m:"dolinka",k:"Med a vosk",p:6,d:"Ručne odlievaná sviečka z vlastného vosku, horí zhruba šesť hodín."},
+  {id:8,n:"Hrnček s vianočným vzorom",m:"hlina",k:"Keramika",p:16,d:"Točený hrnček, objem 3 dl. Vhodný do umývačky aj do mikrovlnky."},
+  {id:9,n:"Sada troch misiek",m:"hlina",k:"Keramika",p:35,d:"Tri misky rôznej veľkosti, glazúra bez olova. Hodia sa na polievku, müsli aj ako dekorácia."},
+  {id:10,n:"Darčekový balík: med a sviečka",m:"dolinka",k:"Med a vosk",p:15,d:"Lipový med (500 g) a sviečka z vosku v papierovej krabičke, pripravené na darovanie."}
 ];
-const BG = {gingerbread:"#ecd4b0",carving:"#e6dcc8",honey:"#f2dc9b",candle:"#f0e3c6",mug:"#d9e1da"};
-const ART = {
-  honey:'<svg viewBox="0 0 80 96"><rect x="14" y="8" width="52" height="14" rx="4" fill="#8f2a2e"/><rect x="10" y="22" width="60" height="68" rx="12" fill="#e3a935"/><rect x="22" y="44" width="36" height="28" rx="4" fill="#fffdf8"/><path d="M30 58h20M34 52h12" stroke="#8f2a2e" stroke-width="3" stroke-linecap="round"/></svg>',
-  gingerbread:'<svg viewBox="0 0 80 96"><circle cx="40" cy="20" r="14" fill="#a8622b"/><rect x="14" y="36" width="52" height="14" rx="7" fill="#a8622b"/><rect x="24" y="46" width="14" height="40" rx="7" fill="#a8622b"/><rect x="42" y="46" width="14" height="40" rx="7" fill="#a8622b"/><circle cx="35" cy="18" r="2" fill="#fffdf8"/><circle cx="45" cy="18" r="2" fill="#fffdf8"/><path d="M40 44v20" stroke="#fffdf8" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/></svg>',
-  carving:'<svg viewBox="0 0 80 96"><path d="M6 88 40 12l34 76z" fill="#9a6b3c"/><path d="M26 88 40 46l14 42z" fill="#e6dcc8"/><circle cx="40" cy="30" r="4" fill="#e3a935"/></svg>',
-  candle:'<svg viewBox="0 0 80 96"><path d="M40 6c8 10 8 16 0 22-8-6-8-12 0-22z" fill="#e3a935"/><rect x="26" y="30" width="28" height="60" rx="6" fill="#d9a441"/><path d="M40 28v6" stroke="#2c2016" stroke-width="2"/></svg>',
-  mug:'<svg viewBox="0 0 80 96"><rect x="12" y="24" width="46" height="60" rx="10" fill="#8f2a2e"/><path d="M58 38h6a10 10 0 0 1 0 28h-6" fill="none" stroke="#8f2a2e" stroke-width="7"/><path d="M20 52l8-8 8 8 8-8" fill="none" stroke="#fffdf8" stroke-width="3"/></svg>'
+// Fotky z Wikimedia Commons (voľné licencie), len ilustračné.
+const PH={
+ 1:["Traditional Christmas gingerbread cookies (54222316324).jpg","AS Photography, CC BY 4.0"],
+ 2:["Gingerbread house with candy.jpg","Thegreatmutata, CC BY 4.0"],
+ 3:["Szopka bożonarodzeniowa na wrocławskim rynku.JPG","CC BY-SA 3.0"],
+ 4:["Set of seven handcrafted made in India wooden kitchen utensils.jpg","CC BY-SA 4.0"],
+ 5:["Selection of creamed honey jars from Europe.jpg","Hayden Soloviev, CC BY 4.0"],
+ 6:["Three French monofloral honey jars.jpg","Hayden Soloviev, CC BY 4.0"],
+ 7:["Wax candles lit.jpg","Titus Tscharntke, public domain"],
+ 8:["Handmade Ceramic Mugs (made and photographed by Liina Potter).jpg","Liina Potter, CC BY-SA 4.0"],
+ 9:["Handgefertigte Keramik.JPG","CC BY-SA 3.0"],
+ 10:["Honey jars.jpg","Deerpeter, CC BY-SA 4.0"]
 };
+const WC="https://commons.wikimedia.org/wiki/";
+const photo=(id,w)=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(PH[id][0])+"?width="+w;
+
 const $=s=>document.querySelector(s);
-const fmt=n=>n.toLocaleString("sk-SK")+" €";
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>n+" €";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // Bez localStorage (súkromný režim) rezervácie fungujú, len sa neuložia.
 const store={get(){try{return JSON.parse(localStorage.getItem("kos-resv")||"[]")}catch{return[]}},set(v){try{localStorage.setItem("kos-resv",JSON.stringify(v))}catch{}}};
 let resv=store.get();
+const state={q:"",druh:"",obce:new Set(),cena:50,sort:""};
 
-const obce=[...new Set(Object.values(MAKERS).map(m=>m.obec))].sort();
 const druhy=[...new Set(PRODUCTS.map(p=>p.k))];
-$("#f-obec").innerHTML='<option value="">Všetky obce</option>'+obce.map(o=>`<option>${o}</option>`).join("");
-$("#f-druh").innerHTML='<option value="">Všetky druhy</option>'+druhy.map(o=>`<option>${o}</option>`).join("");
-$("#shelf").innerHTML=["honey","gingerbread","carving","candle"].map(t=>ART[t]).join("");
+const obce=[...new Set(Object.values(MAKERS).map(m=>m.obec))].sort((a,b)=>a.localeCompare(b,"sk"));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 
+function match(p,skip){
+  const m=MAKERS[p.m];
+  if(skip!=="druh"&&state.druh&&p.k!==state.druh)return false;
+  if(skip!=="obec"&&state.obce.size&&!state.obce.has(m.obec))return false;
+  if(p.p>state.cena)return false;
+  if(state.q&&!norm(p.n+" "+m.name+" "+m.obec+" "+p.k).includes(norm(state.q)))return false;
+  return true;
+}
+function filters(){
+  const cnt=(f,skip)=>PRODUCTS.filter(p=>match(p,skip)&&f(p)).length;
+  $("#f-druh").innerHTML=
+    `<label class="opt"><input type="radio" name="druh" value="" ${state.druh?"":"checked"}>Všetky<span class="n">${cnt(()=>true,"druh")}</span></label>`+
+    druhy.map(k=>`<label class="opt"><input type="radio" name="druh" value="${esc(k)}" ${state.druh===k?"checked":""}>${esc(k)}<span class="n">${cnt(p=>p.k===k,"druh")}</span></label>`).join("");
+  $("#f-obec").innerHTML=obce.map(o=>`<label class="opt"><input type="checkbox" value="${esc(o)}" ${state.obce.has(o)?"checked":""}>${esc(o)}<span class="n">${cnt(p=>MAKERS[p.m].obec===o,"obec")}</span></label>`).join("");
+}
 function render(){
-  const o=$("#f-obec").value,k=$("#f-druh").value,c=+$("#f-cena").value;
-  $("#f-cena-v").textContent=fmt(c);
-  const list=PRODUCTS.filter(p=>(!o||MAKERS[p.m].obec===o)&&(!k||p.k===k)&&p.p<=c);
-  $("#count").textContent=list.length+" produktov";
-  $("#grid").innerHTML=list.length?list.map(p=>`
-    <article class="card">
-      <div class="pic" style="background:${BG[p.t]}">${ART[p.t]}</div>
-      <div class="body">
-        <h3>${esc(p.n)}</h3>
-        <div class="meta"><button data-maker="${p.m}">${esc(MAKERS[p.m].name)}</button>, ${esc(MAKERS[p.m].obec)}</div>
-        <div class="row"><span class="price">${fmt(p.p)}</span><button class="btn small" data-book="${p.id}">Rezervovať</button></div>
-      </div>
-    </article>`).join(""):'<p class="meta">Pre tento filter nič nemáme. Skúste vyššiu cenu alebo inú obec.</p>';
+  filters();
+  $("#f-cena-v").textContent=fmt(state.cena);
+  let list=PRODUCTS.filter(p=>match(p));
+  if(state.sort==="asc")list.sort((a,b)=>a.p-b.p);
+  if(state.sort==="desc")list.sort((a,b)=>b.p-a.p);
+  if(state.sort==="az")list.sort((a,b)=>a.n.localeCompare(b.n,"sk"));
+  const n=list.length;
+  $("#count").textContent=n+(n===1?" produkt":n>=2&&n<=4?" produkty":" produktov");
+  $("#grid").innerHTML=n?list.map(p=>`
+    <button class="card" data-prod="${p.id}">
+      <div class="pic"><img src="${photo(p.id,480)}" alt="" loading="lazy" width="480" height="480"></div>
+      <h3>${esc(p.n)}</h3>
+      <div class="by">${esc(MAKERS[p.m].name)}, ${esc(MAKERS[p.m].obec)}</div>
+      <div class="price">${fmt(p.p)}</div>
+    </button>`).join(""):'<div class="empty"><p>Pre tieto filtre nemáme žiadny produkt.</p><p><button class="link" data-reset>Zrušiť filtre</button></p></div>';
   $("#resv-n").textContent=resv.length?"("+resv.length+")":"";
 }
+function resetAll(){state.q="";state.druh="";state.obce.clear();state.cena=50;state.sort="";$("#q").value="";$("#sort").value="";$("#f-cena").value=50;render()}
 
-function showMaker(id){
-  const m=MAKERS[id],items=PRODUCTS.filter(p=>p.m===id);
-  $("#d-maker").innerHTML=`<h2>${esc(m.name)}</h2><div class="meta">${esc(m.obec)}</div><p>${esc(m.story)}</p>
-    <p class="meta">Kontakt: <a href="tel:${m.tel.replace(/\s/g,"")}">${m.tel}</a></p>
-    <p class="meta">V ponuke: ${items.map(p=>esc(p.n)).join(", ")}</p>
-    <div class="actions"><button class="btn ghost" data-close>Zavrieť</button></div>`;
-  $("#d-maker").showModal();
-}
-function showBook(id){
+const X='<button class="close" data-close aria-label="Zavrieť">×</button>';
+function showProd(id){
   const p=PRODUCTS.find(x=>x.id===id),m=MAKERS[p.m];
-  $("#d-book").innerHTML=`<h2>${esc(p.n)}</h2><div class="meta">${esc(m.name)}, ${esc(m.obec)} · ${fmt(p.p)}</div>
-    <p>Rezervujete na osobné vyzdvihnutie, platíte výrobcovi na mieste. Výrobca vás kontaktuje.</p>
-    <form id="bf"><label>Meno<input name="meno" required autocomplete="name"></label>
-    <label>Telefón<input name="tel" required type="tel" autocomplete="tel" pattern="[0-9+ ]{9,16}" title="Napríklad +421 900 000 000"></label>
-    <label>Kedy vám vyhovuje<select name="kedy"><option>Pred Vianocami, 21.–23. 12.</option><option>Na trhoch</option><option>Dohodneme telefonicky</option></select></label>
-    <div class="actions"><button type="button" class="btn ghost" data-close>Zrušiť</button><button class="btn">Rezervovať</button></div></form>`;
-  $("#d-book").showModal();
+  $("#d-prod").innerHTML=`<div class="dlg">${X}<div class="detail">
+    <div class="pic"><img src="${photo(id,800)}" alt="${esc(p.n)}"></div>
+    <div>
+      <h2>${esc(p.n)}</h2><div class="p">${fmt(p.p)}</div>
+      <p>${esc(p.d)}</p>
+      <div class="meta">Výrobca: <button class="link" data-maker="${p.m}">${esc(m.name)}</button>, ${esc(m.obec)}</div>
+      <form class="f" id="bf"><label>Meno<input name="meno" required autocomplete="name"></label>
+      <label>Telefón<input name="tel" required type="tel" autocomplete="tel" pattern="[0-9+ ]{9,16}" title="Napríklad +421 900 000 000"></label>
+      <label>Vyzdvihnutie<select name="kedy"><option>Pred Vianocami, 21.–23. 12.</option><option>Na trhoch</option><option>Dohodneme telefonicky</option></select></label>
+      <button class="btn">Rezervovať</button></form>
+      <p class="note">Platíte pri vyzdvihnutí. Výrobca vám zavolá a potvrdí termín.</p>
+    </div></div></div>`;
+  $("#d-prod").showModal();
   $("#bf").onsubmit=e=>{
     e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
-    resv.push({pid:id,...f,at:new Date().toISOString()});
-    store.set(resv);
-    $("#d-book").innerHTML=`<h2>Rezervované</h2><p>${esc(p.n)} je pre vás odložený. ${esc(m.name)} vám zavolá na ${esc(f.tel)}.</p><div class="actions"><button class="btn" data-close>Hotovo</button></div>`;
-    render();
+    resv.push({pid:id,...f,at:new Date().toISOString()});store.set(resv);render();
+    e.target.outerHTML=`<div class="ok"><b>Rezervované.</b> ${esc(m.name)} vám zavolá na ${esc(f.tel)}.</div>`;
+    $("#d-prod .note").remove();
   };
 }
+function showMaker(id){
+  const m=MAKERS[id],items=PRODUCTS.filter(p=>p.m===id);
+  $("#d-maker").innerHTML=`<div class="dlg">${X}<h2 class="t">${esc(m.name)}</h2>
+    <div style="color:var(--text2)">${esc(m.obec)}</div><p style="margin-top:12px;color:var(--text2)">${esc(m.story)}</p>
+    <p style="margin-top:12px">Kontakt: <a href="tel:${m.tel.replace(/\s/g,"")}">${m.tel}</a></p>
+    <ul class="plist">${items.map(p=>`<li><button class="link" data-prod="${p.id}">${esc(p.n)}</button>, ${fmt(p.p)}</li>`).join("")}</ul></div>`;
+  $("#d-prod").close();$("#d-maker").showModal();
+}
 function showResv(){
-  $("#d-resv").innerHTML=`<h2>Moje rezervácie</h2>`+(resv.length?`<ul class="resv">${resv.map((r,i)=>{const p=PRODUCTS.find(x=>x.id===r.pid);return `<li><div>${esc(p.n)}<small>${esc(MAKERS[p.m].name)} · ${esc(r.kedy)}</small></div><button class="link" data-cancel="${i}">Zrušiť</button></li>`}).join("")}</ul>`:'<p>Zatiaľ nič nemáte rezervované.</p>')+'<div class="actions"><button class="btn ghost" data-close>Zavrieť</button></div>';
+  $("#d-resv").innerHTML=`<div class="dlg">${X}<h2 class="t">Moje rezervácie</h2>`+(resv.length?`<ul class="resv">${resv.map((r,i)=>{const p=PRODUCTS.find(x=>x.id===r.pid);return `<li><div>${esc(p.n)}<small>${esc(MAKERS[p.m].name)} · ${esc(r.kedy)} · ${fmt(p.p)}</small></div><button class="link" data-cancel="${i}">Zrušiť</button></li>`}).join("")}</ul>`:'<p style="margin-top:12px;color:var(--text2)">Zatiaľ nemáte žiadne rezervácie.</p>')+'</div>';
   $("#d-resv").showModal();
 }
 
 document.addEventListener("click",e=>{
-  const t=e.target;
-  if(t.dataset.maker)showMaker(t.dataset.maker);
-  else if(t.dataset.book)showBook(+t.dataset.book);
-  else if(t.dataset.close!==undefined)t.closest("dialog").close();
-  else if(t.dataset.cancel){resv.splice(+t.dataset.cancel,1);store.set(resv);render();showResv()}
-  else if(t.id==="open-resv"||t.closest("#open-resv"))showResv();
-  else if(t.tagName==="DIALOG")t.close();
+  const t=e.target.closest("button,dialog");if(!t)return;
+  const d=t.dataset||{};
+  if(t.tagName==="DIALOG"){t.close();return}
+  if(d.prod){document.querySelectorAll("dialog[open]").forEach(x=>x.close());showProd(+d.prod)}
+  else if(d.maker)showMaker(d.maker);
+  else if(d.close!==undefined)t.closest("dialog").close();
+  else if(d.cancel){resv.splice(+d.cancel,1);store.set(resv);render();showResv()}
+  else if(t.id==="open-resv")showResv();
+  else if(t.id==="reset"||d.reset!==undefined)resetAll();
+  else if(t.id==="fbtn"){const o=$("#filters").classList.toggle("open");t.setAttribute("aria-expanded",o)}
 });
-["#f-obec","#f-druh","#f-cena"].forEach(s=>$(s).addEventListener("input",render));
+$("#q").addEventListener("input",e=>{state.q=e.target.value.trim();render()});
+$("#sort").addEventListener("change",e=>{state.sort=e.target.value;render()});
+$("#f-cena").addEventListener("input",e=>{state.cena=+e.target.value;render()});
+$("#f-druh").addEventListener("change",e=>{state.druh=e.target.value;render()});
+$("#f-obec").addEventListener("change",e=>{e.target.checked?state.obce.add(e.target.value):state.obce.delete(e.target.value);render()});
+// Fotka sa nenačítala: ostane len neutrálne pozadie.
+document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"){i.style.display="none";i.parentNode.classList.add("nopic");i.parentNode.dataset.t=i.parentNode.dataset.t||"Fotka sa nenačítala"}},true);
+
+$("#mgrid").innerHTML=Object.entries(MAKERS).map(([id,m])=>{const n=PRODUCTS.filter(p=>p.m===id).length;return `<button data-maker="${id}"><b>${esc(m.name)}</b><span>${esc(m.obec)} · ${n} ${n<5?"produkty":"produktov"}</span></button>`}).join("");
+$("#credits").innerHTML="Fotografie: Wikimedia Commons. "+PRODUCTS.map(p=>{const[f,l]=PH[p.id];return `<a href="${WC}File:${encodeURIComponent(f.replace(/ /g,"_"))}" target="_blank" rel="noopener">${esc(p.n)}</a> (${esc(l)})`}).join(", ")+".";
 render();
 </script>
 </body>
