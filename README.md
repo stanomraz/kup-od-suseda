@@ -63,7 +63,3 @@ Otvorte stránku na adrese vyššie. Lokálne stačí otvoriť `index.html` v pr
 - Kto aplikáciu skúšal: doplniť (spolužiak z iného tímu)
 - Čo nepochopil alebo čo nefungovalo: doplniť
 - Čo sme kvôli tomu zmenili: doplniť
-
-## Použitie AI
-
-Stránku napísal Claude Code na základe zadania. Tím musí byť schopný vysvetliť kód, hlavne filtrovanie a ukladanie rezervácií v `index.html`.
